@@ -1,0 +1,27 @@
+---
+- name: This my apache server
+  hosts: all
+  become: yes
+  tasks: 
+    - name: Install apache server
+      yum: 
+        name: httpd
+        state: latest
+    - name: Start Apache server
+      service: 
+        name: httpd
+        state: started
+        enabled: yes
+    - name: Allow HTTP service (port 80)
+      firewalld: 
+        service: http
+        permanent: yes
+        state: enabled
+        immediate: yes
+    - name: Allow https service (port 443)
+      firewalld:
+        service: https
+        permanent: yes
+        state: enabled
+        immediate: yes
+...

@@ -1,0 +1,25 @@
+---
+- name: Install dokcer for all nodes
+  hosts: all
+  become: yes
+  tasks: 
+    - name: Install require package
+      yum:
+        name: yum-utils
+        state: present
+    - name: Add docker repo
+      get_url:
+        url: https://get.docker.com
+        dest: /tmp/get-docker.sh
+        mode: '0755'
+    - name: Run docker install scripts
+      command: sh /tmp/get-docker.sh
+    - name: Start and enable docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
+    - name: verify docker installation
+      command: docker --version
+      register: docker_version
+...

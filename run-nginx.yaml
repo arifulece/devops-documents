@@ -1,0 +1,14 @@
+---
+- name: Run nginx server using docker and ansible
+  hosts: all
+  become: yes
+  tasks:
+    - name: Run nginx container
+      shell: |
+        docker rm -f nginxserver || true
+        docker run -d --name nginxserver \
+        -p 8080:80 \
+        -v /home/automation/ansible/catalog:/usr/share/nginx/html \
+        nginx:latest
+
+...

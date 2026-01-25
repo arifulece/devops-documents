@@ -1,0 +1,14 @@
+---
+- name: Static web site copy
+  hosts: all
+  become: yes
+  tasks:
+    - name: copy website folder
+      copy: 
+        src: /home/automation/ansible/catalog/
+        dest: /var/www/html/
+        owner: root
+        group: root
+        mode: '0755'
+
+...

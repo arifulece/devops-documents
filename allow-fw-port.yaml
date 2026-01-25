@@ -1,0 +1,16 @@
+---
+- name: Firewall port allow
+  hosts: all
+  become: yes
+  tasks: 
+    - name: nginx port allow
+      firewalld: 
+        port: 8080/tcp
+        permanent: yes
+        state: enabled
+        immediate: yes
+    - name: Restart firewalld
+      service:
+        name: firewalld
+        state: restarted
+...     
