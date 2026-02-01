@@ -1,0 +1,10 @@
+#!/bin/bash
+name="Ariful Islam"
+designation="Senior Executive"
+department="Information and Communication Technology"
+company="Epyllion Group"
+echo "Hi, I am $name. I am working as a $designation in $department at $company almost 1 year"
+echo "Today is $(date)"
+echo "Server disk size $(df -h)"
+echo "Server name $(hostname)"
+echo "Server IP Address is $(hostname -I)"
